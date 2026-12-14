@@ -11,6 +11,7 @@ function mergeSettingsWithDefaults(settings?: MyWidgetSettings): EnforcedWidgetS
   return {
     features: {
       showTitle: true,
+      /** @deprecated Only affects legacy `data-background-image` tiles; kept for backwards compatibility. */
       preloadImages: true,
       disableWidgetIfNotEnabled: true,
       addNewTilesAutomatically: true,
@@ -44,6 +45,7 @@ async function loadFeatures(sdk: ISdk, settings: EnforcedWidgetSettings) {
     loadTimephrase
   } = settings.features
 
+  // Deprecated: only affects legacy `data-background-image` tiles; tile images are no longer preloaded.
   sdk.setPreloadImages(preloadImages)
   sdk.setHideBrokenTiles(hideBrokenImages)
 
@@ -91,6 +93,7 @@ export function initialiseFeatures(settings: MyWidgetSettings) {
   if (Object.keys(settings.features ?? {}).length === 0) {
     settings.features = {
       showTitle: true,
+      /** @deprecated Only affects legacy `data-background-image` tiles; kept for backwards compatibility. */
       preloadImages: true,
       disableWidgetIfNotEnabled: true,
       addNewTilesAutomatically: true,

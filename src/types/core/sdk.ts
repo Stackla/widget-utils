@@ -60,6 +60,11 @@ export interface ISdk {
   updateInlineTileOptions(mutatedInlineTileOptions: Partial<InlineTileOptions>): void
   updateExpandedTileOptions(mutatedExpandedTileOptions: Partial<ExpandedTileOptions>): void
   setHideBrokenTiles(hideBrokenTiles: boolean): void
+  /**
+   * @deprecated Core no longer preloads tile images; this only toggles loading of legacy
+   * `data-background-image` tiles. Kept because deployed templates still call it. Render tile images
+   * with `<img loading="lazy">` instead.
+   */
   setPreloadImages(preloadImages: boolean): void
   setMediaType(mediaType: "video" | "image"): void
   getWidgetId(): string

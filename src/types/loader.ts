@@ -10,6 +10,8 @@ export interface Features {
   /**
    * @description Allow UGC to handle image preloading
    * @default true
+   * @deprecated Core no longer preloads tile images. This only toggles loading of tiles that still use
+   * the legacy `data-background-image` markup. Render tile images with `<img loading="lazy">` instead.
    */
   preloadImages: boolean
   /**
