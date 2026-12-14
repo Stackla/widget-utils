@@ -46,7 +46,6 @@ import { loadWidget } from "@stackla/widget-utils"
 const sdk = await loadWidget({
   features: {
     showTitle: true,
-    preloadImages: true,
     addNewTilesAutomatically: true
   }
 })
@@ -59,7 +58,7 @@ import { jsx } from '@stackla/widget-utils/jsx';
 
 const TileComponent = ({ title, image }) => (
   <div className="tile">
-    <img src={image} alt={title} />
+    <img src={image} alt={title} loading="lazy" />
     <h3>{title}</h3>
   </div>
 );
@@ -110,6 +109,7 @@ Handlebars template engine with custom helpers designed for widget rendering.
 - `{{tile}}` - Render tile components
 - `{{ifEquals}}` - Conditional rendering
 - `{{lazy}}` - Lazy loading support
+- `{{playVideo}}` - Tile video markup; the video only starts downloading once its lazy fallback image has loaded
 - `{{join}}` - Array joining
 - `{{ifAutoPlayVideo}}` - Video autoplay detection
 - `{{ifHasProductTags}}` - Product tag checking
@@ -196,7 +196,7 @@ Bundled distribution for direct browser usage.
 interface WidgetSettings {
   features?: {
     showTitle?: boolean // Display widget title
-    preloadImages?: boolean // Preload images for performance
+    preloadImages?: boolean // Deprecated: only affects legacy `data-background-image` tiles
     disableWidgetIfNotEnabled?: boolean // Auto-disable on config
     addNewTilesAutomatically?: boolean // Auto-add new tiles
     handleLoadMore?: boolean // Enable load more functionality
@@ -216,6 +216,19 @@ interface WidgetSettings {
 }
 ```
 
+### Tile Images
+
+Render tile images with a native lazy `<img>`; the browser then only fetches images that are near the
+viewport:
+
+```html
+<img class="tile-image" src="{{image}}" alt="" loading="lazy" />
+```
+
+New templates should not use `data-background-image`. Core no longer preloads tile images; it only
+keeps a fallback for deployed templates that still use that markup, along with the deprecated
+`preloadImages` feature, `sdk.setPreloadImages()` and the `onTileBgImgRenderComplete` callback.
+
 ## 🎨 Examples
 
 ### Creating a Gallery Widget
@@ -226,7 +239,6 @@ import { renderTilesWithTemplate } from "@stackla/widget-utils/handlebars"
 
 const sdk = await loadWidget({
   features: {
-    preloadImages: true,
     hideBrokenImages: true
   }
 })

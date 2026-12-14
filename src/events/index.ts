@@ -125,6 +125,10 @@ export const callbackDefaults = {
   onTilesUpdated: [],
   onCrossSellersRendered: [],
   onWidgetInitComplete: [],
+  /**
+   * @deprecated Fired by the legacy `data-background-image` preload. New templates should render tile
+   * images with `<img loading="lazy">` and listen to the image's own `load` event.
+   */
   onTileBgImgRenderComplete: [],
   onTileBgImageError: [],
   onProductActionClick: [],
@@ -172,7 +176,13 @@ export const callbackDefaults = {
 /**
  * Interface representing various callback events.
  */
-export type Callbacks = Record<keyof typeof callbackDefaults, EventCallback[]>
+export type Callbacks = Record<Exclude<keyof typeof callbackDefaults, "onTileBgImgRenderComplete">, EventCallback[]> & {
+  /**
+   * @deprecated Fired by the legacy `data-background-image` preload. New templates should render tile
+   * images with `<img loading="lazy">` and listen to the image's own `load` event.
+   */
+  onTileBgImgRenderComplete: EventCallback[]
+}
 
 /**
  * Registers event listeners for the widget.

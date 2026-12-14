@@ -8,6 +8,10 @@ export interface ITilesService extends IBaseService {
   trashedTiles: Record<string, boolean>
   selectedProductId?: string
   hideBrokenTiles: boolean
+  /**
+   * @deprecated Core no longer preloads tile images; this only gates legacy `data-background-image`
+   * tiles. Render tile images with `<img loading="lazy">` instead.
+   */
   preloadImages: boolean
   loadTilesUntilVisibleTilesCount(): Promise<void>
   getTotalTilesCount(): number
