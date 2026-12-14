@@ -2,12 +2,31 @@ import Handlebars from "handlebars"
 import { getIcons } from "./load-icons.helper"
 import { Tile } from "../../types"
 
-function getImageTag(tile: Tile, widgetId: string) {
+function getImageTag(tile: Tile, widgetId: string, extraAttributes = "") {
   const { id, image } = tile
 
   return `
   ${getIcons(tile, widgetId)}
-  <img class='fallback-image' tile-id="${id}" src="${image}" loading="lazy" width="120"/>
+  <img class='fallback-image' tile-id="${id}" src="${image}" loading="lazy" width="120"${extraAttributes}/>
+  `
+}
+
+/**
+ * Inline handler for the lazy fallback image of a native video tile.
+ *
+ * `<video>` has no native lazy loading, so the video source is rendered as `data-src` and only
+ * promoted to `src` once the browser has fetched the lazy fallback image (i.e. the tile is near the
+ * viewport). It also runs on `error`, so a broken thumbnail does not stop the video from playing.
+ * The fallback image is always the element directly before the `<video>`.
+ */
+function getLoadVideoFunctionString() {
+  return `var video=this.nextElementSibling;
+  if(!video||video.tagName!=='VIDEO')return;
+  var source=video.querySelector('source[data-src]');
+  if(!source)return;
+  source.src=source.getAttribute('data-src');
+  source.removeAttribute('data-src');
+  video.load();
   `
 }
 
@@ -25,11 +44,12 @@ function getManipulateFunctionString() {
 export function createVideoTag(tile: Tile, widgetId: string) {
   const videoUrl = tile?.video?.standard_resolution.url ?? ""
   const escapedVideoUrl = Handlebars.escapeExpression(videoUrl)
+  const imageTag = getImageTag(tile, widgetId, ` onload="${getLoadVideoFunctionString()}" onerror="this.onload()"`)
 
-  return `${getImageTag(tile, widgetId)}<video style="display:none;" reload="metadata" class="video-content" loading="lazy"  
+  return `${imageTag}<video style="display:none;" preload="none" class="video-content"
   oncanplaythrough="${getManipulateFunctionString()}" 
   controls autoplay muted loop>
-  <source src="${escapedVideoUrl + "#t=0.1"}" type="video/mp4">
+  <source data-src="${escapedVideoUrl + "#t=0.1"}" type="video/mp4">
   </video>`
 }
 
@@ -53,7 +73,7 @@ export function loadPlayVideoHelper(hbs: typeof Handlebars, widgetId: string) {
         const youtubeVideoLink = `//www.youtube.com/embed/${youtubeEmbedUrl}?autoplay=1&mute=1&playlist=${youtubeEmbedUrl}&loop=1&controls=0`
         videoTag =
           `${imageTag}<iframe` +
-          ` loading="eager" onload="${getManipulateFunctionString()}" class="video-content" allowfullscreen src="${youtubeVideoLink}"></iframe>`
+          ` loading="lazy" onload="${getManipulateFunctionString()}" class="video-content" allowfullscreen src="${youtubeVideoLink}"></iframe>`
         break
       }
       default: {

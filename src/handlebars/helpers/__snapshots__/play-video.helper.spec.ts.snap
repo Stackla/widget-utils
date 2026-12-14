@@ -14,8 +14,15 @@ exports[`loadPlayVideoHelper should escape the URL, width and height to prevent 
             <shopspot-icon widgetId="unknown" tile-id="undefined" />
         </div>
     </div>
-  <img class='fallback-image' tile-id="undefined" src="undefined" loading="lazy" width="120"/>
-  <video style="display:none;" reload="metadata" class="video-content" loading="lazy"  
+  <img class='fallback-image' tile-id="undefined" src="undefined" loading="lazy" width="120" onload="var video=this.nextElementSibling;
+  if(!video||video.tagName!=='VIDEO')return;
+  var source=video.querySelector('source[data-src]');
+  if(!source)return;
+  source.src=source.getAttribute('data-src');
+  source.removeAttribute('data-src');
+  video.load();
+  " onerror="this.onload()"/>
+  <video style="display:none;" preload="none" class="video-content"
   oncanplaythrough="this.removeAttribute('controls'); 
   this.muted=true; 
   this.parentElement.querySelector('.fallback-image').style.display='none'; 
@@ -25,7 +32,7 @@ exports[`loadPlayVideoHelper should escape the URL, width and height to prevent 
   });
   " 
   controls autoplay muted loop>
-  <source src="https://example.com/&lt;script&gt;alert(1)&lt;/script&gt;.mp4#t=0.1" type="video/mp4">
+  <source data-src="https://example.com/&lt;script&gt;alert(1)&lt;/script&gt;.mp4#t=0.1" type="video/mp4">
   </video>"
 `;
 
@@ -43,8 +50,15 @@ exports[`loadPlayVideoHelper should generate a video tag with url, width and hei
             <shopspot-icon widgetId="unknown" tile-id="undefined" />
         </div>
     </div>
-  <img class='fallback-image' tile-id="undefined" src="undefined" loading="lazy" width="120"/>
-  <video style="display:none;" reload="metadata" class="video-content" loading="lazy"  
+  <img class='fallback-image' tile-id="undefined" src="undefined" loading="lazy" width="120" onload="var video=this.nextElementSibling;
+  if(!video||video.tagName!=='VIDEO')return;
+  var source=video.querySelector('source[data-src]');
+  if(!source)return;
+  source.src=source.getAttribute('data-src');
+  source.removeAttribute('data-src');
+  video.load();
+  " onerror="this.onload()"/>
+  <video style="display:none;" preload="none" class="video-content"
   oncanplaythrough="this.removeAttribute('controls'); 
   this.muted=true; 
   this.parentElement.querySelector('.fallback-image').style.display='none'; 
@@ -54,7 +68,7 @@ exports[`loadPlayVideoHelper should generate a video tag with url, width and hei
   });
   " 
   controls autoplay muted loop>
-  <source src="https://example.com/video.mp4#t=0.1" type="video/mp4">
+  <source data-src="https://example.com/video.mp4#t=0.1" type="video/mp4">
   </video>"
 `;
 
@@ -97,8 +111,15 @@ exports[`loadPlayVideoHelper should handle undefined width and height gracefully
             <shopspot-icon widgetId="unknown" tile-id="undefined" />
         </div>
     </div>
-  <img class='fallback-image' tile-id="undefined" src="undefined" loading="lazy" width="120"/>
-  <video style="display:none;" reload="metadata" class="video-content" loading="lazy"  
+  <img class='fallback-image' tile-id="undefined" src="undefined" loading="lazy" width="120" onload="var video=this.nextElementSibling;
+  if(!video||video.tagName!=='VIDEO')return;
+  var source=video.querySelector('source[data-src]');
+  if(!source)return;
+  source.src=source.getAttribute('data-src');
+  source.removeAttribute('data-src');
+  video.load();
+  " onerror="this.onload()"/>
+  <video style="display:none;" preload="none" class="video-content"
   oncanplaythrough="this.removeAttribute('controls'); 
   this.muted=true; 
   this.parentElement.querySelector('.fallback-image').style.display='none'; 
@@ -108,7 +129,7 @@ exports[`loadPlayVideoHelper should handle undefined width and height gracefully
   });
   " 
   controls autoplay muted loop>
-  <source src="https://example.com/video.mp4#t=0.1" type="video/mp4">
+  <source data-src="https://example.com/video.mp4#t=0.1" type="video/mp4">
   </video>"
 `;
 
@@ -126,8 +147,15 @@ exports[`loadPlayVideoHelper should return an empty string if URL is null or und
             <shopspot-icon widgetId="unknown" tile-id="undefined" />
         </div>
     </div>
-  <img class='fallback-image' tile-id="undefined" src="undefined" loading="lazy" width="120"/>
-  <video style="display:none;" reload="metadata" class="video-content" loading="lazy"  
+  <img class='fallback-image' tile-id="undefined" src="undefined" loading="lazy" width="120" onload="var video=this.nextElementSibling;
+  if(!video||video.tagName!=='VIDEO')return;
+  var source=video.querySelector('source[data-src]');
+  if(!source)return;
+  source.src=source.getAttribute('data-src');
+  source.removeAttribute('data-src');
+  video.load();
+  " onerror="this.onload()"/>
+  <video style="display:none;" preload="none" class="video-content"
   oncanplaythrough="this.removeAttribute('controls'); 
   this.muted=true; 
   this.parentElement.querySelector('.fallback-image').style.display='none'; 
@@ -137,6 +165,6 @@ exports[`loadPlayVideoHelper should return an empty string if URL is null or und
   });
   " 
   controls autoplay muted loop>
-  <source src="#t=0.1" type="video/mp4">
+  <source data-src="#t=0.1" type="video/mp4">
   </video>"
 `;
